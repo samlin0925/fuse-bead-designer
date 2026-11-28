@@ -3,7 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>拼豆設計工作台</title>
+<title>拼豆設計工作台 Fuse Bead Designer｜免費線上拼豆圖案設計、圖片轉拼豆</title>
+<meta name="description" content="免費線上拼豆設計工具：圖片轉拼豆圖案（只用買得到的 Perler、Hama、Artkal、MARD 色號）、可愛化風格、多種模板形狀、施工模式、1:1 列印 PDF 與購物清單。免安裝、手機平板電腦都能用。Free online fuse bead / Perler bead pattern maker.">
+<meta name="keywords" content="拼豆, 拼豆圖案, 拼豆設計, 拼豆圖紙, 圖片轉拼豆, 拼豆模板, 熨斗豆, 哈瑪豆, 拼拼豆, Perler, Hama, Artkal, MARD, fuse beads, perler bead pattern maker, bead pattern generator, pixel art">
+<meta name="author" content="Sam Lin">
+<meta name="theme-color" content="#f6a5c0">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="拼豆設計工作台 Fuse Bead Designer">
+<meta property="og:title" content="拼豆設計工作台｜免費線上拼豆設計、圖片一鍵轉拼豆">
+<meta property="og:description" content="上傳圖片就能轉成拼豆圖，只用買得到的真實色號，還能鎖定你手上有的顏色。可愛化風格、施工模式、1:1 列印 PDF、購物清單，開瀏覽器就能用。">
+<meta property="og:url" content="https://YOUR-USERNAME.github.io/fuse-bead-designer/">
+<meta property="og:image" content="https://YOUR-USERNAME.github.io/fuse-bead-designer/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://YOUR-USERNAME.github.io/fuse-bead-designer/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
@@ -33,6 +48,7 @@ input[type=text],input[type=number],select{border:1px solid var(--line);backgrou
 input[type=range]{width:100%;accent-color:var(--acc)}
 input[type=checkbox],input[type=radio]{accent-color:var(--acc);width:16px;height:16px}
 label.ck{display:flex;align-items:center;gap:8px;min-height:30px;cursor:pointer}
+label.ck.clear{align-items:flex-start;background:var(--sel);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:4px 0}label.ck.clear input{margin-top:3px}label.ck.clear span{display:flex;flex-direction:column;gap:2px}label.ck.clear small{color:var(--mute);font-size:12px;line-height:1.4}
 svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .top{height:58px;display:flex;align-items:center;gap:10px;padding:0 14px;border-bottom:1px solid var(--line);background:var(--panel)}
 .logo{display:flex;align-items:center;gap:8px;font:600 19px Fredoka,"Noto Sans TC",sans-serif;white-space:nowrap}
@@ -547,6 +563,7 @@ body.build-on .zoom{top:32px;bottom:auto;right:10px}body.build-on .status{displa
    <p class="hint" data-i="ipStyleHint"></p>
    <p class="note" id="ipDet" hidden></p>
    <div class="note warn" id="ipSizeHint" hidden><span></span> <button class="sm"></button></div>
+   <label class="ck clear"><input type="checkbox" id="ipClear"><span><b data-i="ipClear"></b><small data-i="ipClearH"></small></span></label>
    <label class="ck"><input type="checkbox" id="ipLines"><span data-i="ipLines"></span></label>
    <label class="ck"><input type="checkbox" id="ipBg"><span data-i="ipBg"></span></label>
    <div class="row" id="ipBgRow" hidden><span style="flex:0 0 auto;font-size:12px;color:var(--mute)" data-i="ipBgTol"></span><input type="range" id="ipBgTol" min="4" max="40" value="14"></div>
@@ -908,6 +925,7 @@ const DICT=[
 ['cropFit','置中填滿','居中填满','Center & fill'],
 ['cropHint','拖曳框內可移動，拖曳四角可調整大小，在框外拖曳可重新框選。','拖动框内可移动，拖动四角可调整大小，在框外拖动可重新框选。','Drag inside to move, drag a corner to resize, or drag outside to draw a new box.'],
 ['cropInfo','（{w}×{h} px）','（{w}×{h} px）','({w}×{h} px)'],
+['ipClear','小尺寸清晰化','小尺寸清晰化','Small-board clarity'],['ipClearH','小底板也保留輪廓、眼睛、腮紅等重點，豆子少、小朋友也好拼','小底板也保留轮廓、眼睛、腮红等重点，豆子少、小朋友也好拼','Keeps outlines, eyes and cheeks on small boards: fewer beads, easier for kids'],
 ['ipLines','保留黑色線條（卡通、線稿圖建議開啟）','保留黑色线条（卡通、线稿图建议开启）','Keep black outlines (recommended for cartoons and line art)'],
 ['detLine','偵測到卡通線稿圖：已自動開啟「保留黑色線條」，並用色塊方式取樣、避免邊緣混出雜色。','检测到卡通线稿图：已自动开启“保留黑色线条”，并用色块方式取样，避免边缘混出杂色。','Cartoon / line art detected: “Keep black outlines” is on, and block sampling avoids muddy edges.'],
 ['detFlat','偵測到色塊分明的插圖：用色塊方式取樣，避免邊緣混出雜色。','检测到色块分明的插图：用色块方式取样，避免边缘混出杂色。','Flat-color illustration detected: block sampling avoids muddy edges.'],
@@ -1445,7 +1463,7 @@ function loadImg(f){if(!f)return;if(f.type&&!/^image\//.test(f.type))return toas
  const rd=new FileReader();rd.onerror=()=>toast(t('tImgBad'));
  rd.onload=()=>{imgFrom(rd.result,false).then(im=>useImage(im,rd.result)).catch(()=>toast(t('tImgFmt')))};
  rd.readAsDataURL(f)}
-function useImage(im,thumb){if(!im.naturalWidth)return toast(t('tImgFmt'));IP.autoLines=true;IP.detKey='';IP.px=pixelScale(im);renderPixelHint();$('#ipUrlMsg').hidden=true;IP.img=im;IP.res=null;IP.ana=null;IP.ccKey='';$('#ipOrig').src=thumb;$('#ipOrig').hidden=false;initCrop();drawCrop();runIp('first')}
+function useImage(im,thumb){if(!im.naturalWidth)return toast(t('tImgFmt'));IP.autoLines=true;IP.detKey='';IP.px=pixelScale(im);IP.autoClear=!IP.px;if(IP.px)$('#ipClear').checked=false;renderPixelHint();$('#ipUrlMsg').hidden=true;IP.img=im;IP.res=null;IP.ana=null;IP.ccKey='';$('#ipOrig').src=thumb;$('#ipOrig').hidden=false;initCrop();drawCrop();runIp('first')}
 
 /* ---------- 裁切：選擇要保留的區域 ---------- */
 const CR={x:0,y:0,w:1,h:1,lock:true,drag:null,s:1};
@@ -1524,12 +1542,18 @@ function floodBg(d,w,h,tol,ink){const N=w*h,lab=new Float32Array(N*3),op=new Uin
  for(let i=0;i<N;i++){const x=i%w,y=(i-x)/w;if((x===0||y===0||x===w-1||y===h-1)&&op[i]&&!ink[i]&&dm(i)<tol*1.6){bg[i]=1;st.push(i)}}
  while(st.length){const i=st.pop(),x=i%w,y=(i-x)/w;for(const j of[x>0?i-1:-1,x<w-1?i+1:-1,y>0?i-w:-1,y<h-1?i+w:-1]){if(j<0||bg[j]||!op[j]||ink[j])continue;if(dij(i,j)<step&&dm(j)<tol*3.2){bg[j]=1;st.push(j)}}}
  return bg}
-function sampleImg(){const{W,H}=S,st=$('#ipStyle').value,f=Math.max(2,Math.min(6,Math.floor(480/Math.max(W,H)))),w=W*f,h=H*f,ff=f*f;let d=resampleTo(IP.img,w,h,$('#ipFit').value);
+// 高解析度取樣＋偵測圖片類型＋套用可愛化風格（一般與「小尺寸清晰化」共用）
+function hiPrep(f){const{W,H}=S,st=$('#ipStyle').value,w=W*f,h=H*f;let d=resampleTo(IP.img,w,h,$('#ipFit').value);
  const dk=[CR.x,CR.y,CR.w,CR.h,W,H].map(v=>Math.round(v)).join(',')+$('#ipFit').value;
- if(IP.detKey!==dk){IP.detKey=dk;IP.det=detectArt(d,w,h);if(IP.autoLines)$('#ipLines').checked=IP.det.line}
+ if(IP.detKey!==dk){IP.detKey=dk;IP.det=detectArt(d,w,h);if(IP.autoLines)$('#ipLines').checked=IP.det.line;if(IP.autoClear)autoClearSet()}
  const keep=$('#ipLines').checked,ink=new Uint8Array(w*h);if(keep)for(let i=0;i<w*h;i++){const j=i*4;if(d[j+3]>=128&&lumAt(d,j)<85)ink[i]=1}
  if(st!=='none'){const orig=keep?d.slice():null;d=kuwahara(d,w,h,Math.max(2,Math.round(f*0.7)));d=kuwahara(d,w,h,Math.max(1,Math.round(f*0.4)));const P2=STYLE[st];
   for(let i=0;i<w*h;i++){const j=i*4;if(d[j+3]<128)continue;if(ink[i]){d[j]=orig[j];d[j+1]=orig[j+1];d[j+2]=orig[j+2];continue}let r=d[j],g=d[j+1],b=d[j+2];r=(r-128)*P2.con+128+P2.lift;g=(g-128)*P2.con+128+P2.lift;b=(b-128)*P2.con+128+P2.lift;const gr=0.299*r+0.587*g+0.114*b;r=gr+(r-gr)*P2.sat;g=gr+(g-gr)*P2.sat;b=gr+(b-gr)*P2.sat;r+=(255-r)*P2.white;g+=(255-g)*P2.white;b+=(255-b)*P2.white;d[j]=r;d[j+1]=g;d[j+2]=b}}
+ return{d,w,h,ink,keep,st}}
+// 小底板自動開啟清晰化：卡通／插圖且模板邊長 ≤ 40 格
+function autoClearSet(){const on=!IP.px&&!!(IP.det&&(IP.det.line||IP.det.flat))&&Math.max(S.W,S.H)<=40,el=$('#ipClear');if(el.checked===on)return;el.checked=on;
+ if(on&&!$('#ipBg').checked){$('#ipBg').checked=true;$('#ipBgRow').hidden=false}schedIp(true)}
+function sampleImg(){const{W,H}=S,f=Math.max(2,Math.min(6,Math.floor(480/Math.max(W,H)))),ff=f*f;IP.prot=null;const P=hiPrep(f),{w,h,ink}=P,st=P.st;let d=P.d;
  const bg=$('#ipBg').checked?floodBg(d,w,h,+$('#ipBgTol').value,ink):null;
  // 縮成模板格：線稿格取黑線；插圖取每格「主要顏色」；照片取平均（都排除背景）
  const blocky=(IP.det&&IP.det.flat)||st!=='none',o=new Uint8ClampedArray(W*H*4);
@@ -1542,7 +1566,64 @@ function sampleImg(){const{W,H}=S,st=$('#ipStyle').value,f=Math.max(2,Math.min(6
   if(blocky){let best=null;for(const v of bins.values())if(!best||v[3]>best[3])best=v;if(best){o[i]=best[0]/best[3];o[i+1]=best[1]/best[3];o[i+2]=best[2]/best[3]}}
   else if(sn){o[i]=sr/sn;o[i+1]=sg/sn;o[i+2]=sb/sn}}
  renderDet();return o}
-function prep(){const{W,H}=S,d=sampleImg(),con=+$('#ipCon').value*2.55,sat=+$('#ipSat').value/50,cf=(259*(con+255))/(255*(259-con));
+/* 小尺寸清晰化：小底板也看得出是誰
+   1) 高解析度先分色，切成一塊塊色塊（連通區域）
+   2) 每格取面積最大的色塊；黑線用低門檻抓，再細化成一顆寬、維持上下左右相連
+   3) 眼睛、腮紅、鼻子這類小而對比強的色塊，保證至少留一顆豆（並保護不被平滑、清理掉）
+   4) 主體外圍有線的地方補成外輪廓 */
+function thinMask(m,w,h){const del=[];let ch=true;while(ch){ch=false;for(let ps=0;ps<2;ps++){del.length=0;
+  for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){const p=y*w+x;if(!m[p])continue;const P2=m[p-w],P3=m[p-w+1],P4=m[p+1],P5=m[p+w+1],P6=m[p+w],P7=m[p+w-1],P8=m[p-1],P9=m[p-w-1],B=P2+P3+P4+P5+P6+P7+P8+P9;if(B<2||B>6)continue;
+   const A=(!P2&&P3?1:0)+(!P3&&P4?1:0)+(!P4&&P5?1:0)+(!P5&&P6?1:0)+(!P6&&P7?1:0)+(!P7&&P8?1:0)+(!P8&&P9?1:0)+(!P9&&P2?1:0);if(A!==1)continue;
+   if(ps===0?(P2&&P4&&P6)||(P4&&P6&&P8):(P2&&P4&&P8)||(P2&&P6&&P8))continue;del.push(p)}
+  for(const p of del)m[p]=0;if(del.length)ch=true}}return m}
+function sampleClear(){const{W,H}=S,f=clamp(Math.floor(640/Math.max(W,H)),4,12),ff=f*f,WH=W*H,P=hiPrep(f),{d,w,h,ink}=P,N=w*h,line=P.keep;
+ // 線的顏色取最深那一群（不混入邊緣半深色，黑線才不會變成深咖啡）
+ let mn=255;for(let p=0;p<N;p++)if(ink[p])mn=Math.min(mn,lumAt(d,p*4));let ir=0,ig=0,ib=0,inn=0;for(let p=0;p<N;p++)if(ink[p]&&lumAt(d,p*4)<=mn+30){ir+=d[p*4];ig+=d[p*4+1];ib+=d[p*4+2];inn++}
+ const near=new Uint8Array(N);
+ if(line){const add=[];for(let p=0;p<N;p++){if(ink[p]||d[p*4+3]<128)continue;const x=p%w;if(lumAt(d,p*4)<130&&((x>0&&ink[p-1])||(x<w-1&&ink[p+1])||(p>=w&&ink[p-w])||(p<N-w&&ink[p+w])))add.push(p)}for(const p of add)ink[p]=1;
+  // 線旁 2 像素內是反鋸齒混色，不拿來分色（避免輪廓旁多出一圈暗色）
+  near.set(ink);for(let r=0;r<2;r++){const src=near.slice();for(let p=0;p<N;p++){if(src[p])continue;const x=p%w;if((x>0&&src[p-1])||(x<w-1&&src[p+1])||(p>=w&&src[p-w])||(p<N-w&&src[p+w]))near[p]=1}}}
+ const bg=$('#ipBg').checked?floodBg(d,w,h,+$('#ipBgTol').value,ink):null,subj=new Uint8Array(N),lab=new Float32Array(N*3),okq=new Uint8Array(N);
+ for(let p=0;p<N;p++){if(d[p*4+3]<128||(bg&&bg[p]))continue;subj[p]=1;if(ink[p])continue;const L=rgbToLab(d[p*4],d[p*4+1],d[p*4+2]);lab[p*3]=L[0];lab[p*3+1]=L[1];lab[p*3+2]=L[2];if(!near[p])okq[p]=1}
+ const C=kmeans(lab,okq,clamp(+$('#ipK').value+3,5,14)),K=C.length,INK=K,KL=K+1,lb=new Int16Array(N).fill(-1);
+ for(let p=0;p<N;p++){if(!subj[p])continue;if(ink[p]){lb[p]=INK;continue}let b=0,bd=1e18;for(let c=0;c<K;c++){const q=C[c],dd=(lab[p*3]-q[0])**2+(lab[p*3+1]-q[1])**2+(lab[p*3+2]-q[2])**2;if(dd<bd){bd=dd;b=c}}lb[p]=b}
+ const sk=line?thinMask(Uint8Array.from(ink),w,h):null;
+ // 連通色塊
+ const comp=new Int32Array(N).fill(-1),CP=[],stk=[];
+ for(let p=0;p<N;p++){if(lb[p]<0||comp[p]>=0)continue;const id=CP.length,l=lb[p];let area=0,per=0;comp[p]=id;stk.push(p);
+  while(stk.length){const q=stk.pop(),x=q%w,y=(q-x)/w;area++;let e=false;for(const r of[x>0?q-1:-1,x<w-1?q+1:-1,y>0?q-w:-1,y<h-1?q+w:-1]){if(r<0||lb[r]!==l){e=true;continue}if(comp[r]<0){comp[r]=id;stk.push(r)}}if(e)per++}
+  CP.push({l,area,per})}
+ const cellOf=p=>{const x=p%w,y=(p-x)/w;return((y/f)|0)*W+((x/f)|0)},cnt=new Float32Array(WH*KL),sub=new Float32Array(WH),skl=new Float32Array(WH);
+ for(let p=0;p<N;p++){if(lb[p]>=0){const c=cellOf(p);cnt[c*KL+lb[p]]++;sub[c]++}if(sk&&sk[p])skl[cellOf(p)]++}
+ const top=c=>{let b=-1,bv=0;for(let l=0;l<K;l++)if(cnt[c*KL+l]>bv){bv=cnt[c*KL+l];b=l}return b},cl=new Int16Array(WH).fill(-1);
+ // 線：骨架（細化成 1 像素的線）穿過這格夠長、或這格大半是黑色（瞳孔）→ 一顆寬的線
+ for(let c=0;c<WH;c++){const isInk=line&&(skl[c]>=f*0.5||cnt[c*KL+INK]>=ff*0.45);if(isInk){cl[c]=INK;continue}if(sub[c]<ff*0.35)continue;const b=top(c);cl[c]=b>=0?b:INK}
+ if(line){// 格子層再細化一次：兩顆寬的地方削成一顆寬（斜角相連即可，像素畫慣用畫法），主體最外圈的線不動
+  const R8=[[-1,-1],[0,-1],[1,-1],[1,0],[1,1],[0,1],[-1,1],[-1,0]];let more=true;
+  for(let it=0;it<4&&more;it++){more=false;const ord=[];for(let c=0;c<WH;c++)if(cl[c]===INK)ord.push(c);ord.sort((a,b)=>cnt[a*KL+INK]+skl[a]*2-cnt[b*KL+INK]-skl[b]*2);
+   for(const c of ord){const x=c%W,y=(c-x)/W,r=R8.map(([dx,dy])=>{const xx=x+dx,yy=y+dy;return xx<0||yy<0||xx>=W||yy>=H?-2:yy*W+xx});
+    if(cnt[c*KL+INK]>=ff*0.5||[r[1],r[3],r[5],r[7]].some(j=>j===-2||cl[j]<0))continue;const v=r.map(j=>cl[j]===INK?1:0),n=v.reduce((a,b)=>a+b,0);if(n<2)continue;
+    let n8=0;for(const k of[1,3,5,7]){const a0=1-v[k],a1=1-v[(k+1)%8],a2=1-v[(k+2)%8];n8+=a0-a0*a1*a2}if(n8!==1)continue;
+    const b=top(c);if(b<0||cnt[c*KL+b]<ff*0.2)continue;cl[c]=b;more=true}}}
+ if(line){// 內部線：兩側已經是對比明顯的不同顏色，就省掉這條線（顏色交界本身就看得出來），豆子少、畫面更乾淨
+  for(let c=0;c<WH;c++){if(cl[c]!==INK||cnt[c*KL+INK]>=ff*0.5)continue;const x=c%W,y=(c-x)/W;if(x<1||y<1||x>=W-1||y>=H-1)continue;
+   const L4=[c-1,c+1,c-W,c+W];if(L4.some(j=>cl[j]<0))continue;let hit=-1;
+   for(const[a,b]of[[c-1,c+1],[c-W,c+W]]){const A=cl[a],B=cl[b];if(A<0||B<0||A===INK||B===INK||A===B)continue;const P1=C[A],P2=C[B];if(Math.hypot(P1[0]-P2[0],P1[1]-P2[1],P1[2]-P2[2])>30){hit=cnt[c*KL+A]>=cnt[c*KL+B]?A:B;break}}
+   if(hit>=0)cl[c]=hit}}
+ // 重點色塊保底：小而對比強的色塊至少一顆
+ const isC=new Uint8Array(CP.length),cand=[];CP.forEach((o,id)=>{if(o.l===INK?o.area>=ff*0.25:o.area>=ff*0.2&&2*o.area/Math.max(1,o.per)>=f*0.22){isC[id]=1;cand.push(id)}});
+ const per=new Map();for(let p=0;p<N;p++){const id=comp[p];if(id<0||!isC[id])continue;let m=per.get(id);if(!m){m=new Map();per.set(id,m)}const c=cellOf(p);m.set(c,(m.get(c)||0)+1)}
+ const prot=new Uint8Array(WH);cand.sort((a,b)=>CP[a].area-CP[b].area);
+ for(const id of cand){const o=CP[id],m=per.get(id);if(!m)continue;const a=[...m].sort((x,y)=>y[1]-x[1]);let has=false;for(const[c,v]of a)if(cl[c]===o.l&&v>=ff*0.1){has=true;if(o.area<ff*4)prot[c]=1}if(has)continue;
+  for(const[c,v]of a){if(prot[c])continue;const cur=cl[c];if(cur<0&&v<ff*0.3)continue;
+   if(o.l!==INK){if(cur===INK)continue;if(cur>=0){const A=C[o.l],B=C[cur];if(Math.hypot(A[0]-B[0],A[1]-B[1],A[2]-B[2])<14)break}}
+   cl[c]=o.l;prot[c]=1;break}}
+ // 輸出每格顏色：取該格內屬於選中色塊的像素平均
+ const acc=new Float32Array(WH*4),gl=new Float32Array(KL*4),o=new Uint8ClampedArray(WH*4);
+ for(let p=0;p<N;p++){const l=lb[p];if(l<0)continue;gl[l*4]+=d[p*4];gl[l*4+1]+=d[p*4+1];gl[l*4+2]+=d[p*4+2];gl[l*4+3]++;const c=cellOf(p);if(cl[c]!==l)continue;acc[c*4]+=d[p*4];acc[c*4+1]+=d[p*4+1];acc[c*4+2]+=d[p*4+2];acc[c*4+3]++}
+ for(let c=0;c<WH;c++){const l=cl[c];if(l<0)continue;const A=acc[c*4+3]?acc:gl,k=acc[c*4+3]?c:l,n=A[k*4+3]||1;o[c*4]=A[k*4]/n;o[c*4+1]=A[k*4+1]/n;o[c*4+2]=A[k*4+2]/n;o[c*4+3]=255;if(l===INK){prot[c]=1;if(inn){o[c*4]=ir/inn;o[c*4+1]=ig/inn;o[c*4+2]=ib/inn}}}
+ IP.prot=prot;renderDet();return o}
+function prep(){const{W,H}=S,d=$('#ipClear').checked?sampleClear():sampleImg(),con=+$('#ipCon').value*2.55,sat=+$('#ipSat').value/50,cf=(259*(con+255))/(255*(259-con));
  const lab=new Float32Array(W*H*3),ok=new Uint8Array(W*H);
  for(let i=0;i<W*H;i++){let r=d[i*4],g=d[i*4+1],b=d[i*4+2];if(d[i*4+3]<128||!placeable(i))continue;
   r=cf*(r-128)+128;g=cf*(g-128)+128;b=cf*(b-128)+128;const gr=0.299*r+0.587*g+0.114*b;r=gr+(r-gr)*(1+sat);g=gr+(g-gr)*(1+sat);b=gr+(b-gr)*(1+sat);
@@ -1550,9 +1631,10 @@ function prep(){const{W,H}=S,d=sampleImg(),con=+$('#ipCon').value*2.55,sat=+$('#
  return{lab,ok}}
 function renderDet(){const dt=IP.det,el=$('#ipDet');if(!dt||!IP.img){el.hidden=true;return}
  el.hidden=!(dt.line||dt.flat);el.textContent=dt.line?t('detLine'):dt.flat?t('detFlat'):'';
- const small=(dt.line||dt.flat)&&Math.max(S.W,S.H)<40,sh=$('#ipSizeHint');sh.hidden=!small;
+ const small=(dt.line||dt.flat)&&Math.max(S.W,S.H)<40&&!$('#ipClear').checked,sh=$('#ipSizeHint');sh.hidden=!small;
  if(small){const k=44/Math.max(S.W,S.H),nw=Math.round(S.W*k),nh=Math.round(S.H*k);sh.querySelector('span').textContent=t('sizeHint',{w:S.W,h:S.H});const b=sh.querySelector('button');b.textContent=t('sizeBtn',{w:nw,h:nh});b.onclick=()=>setTarget(nw,nh)}}
 $('#ipLines').addEventListener('change',()=>{IP.autoLines=false;schedIp(true)});
+$('#ipClear').addEventListener('change',e=>{IP.autoClear=false;if(e.target.checked&&!$('#ipBg').checked){$('#ipBg').checked=true;$('#ipBgRow').hidden=false}schedIp(true)});
 // 找不到接近色號時，建議要補哪個（或提高色數上限）
 function libFor(cand){const s=curSrc();if(LIBS.includes(s))return s;const cnt={};for(const c of cand){const b=String(c.brand).toLowerCase();if(LIBS.includes(b))cnt[b]=(cnt[b]||0)+1}return Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0]||'perler'}
 function findMissing(lab,ok,out,cols,cand){const CL=cols.map(c=>labHex(c.hex)),m=new Uint8Array(ok.length);let n=0,e=0;
@@ -1607,8 +1689,8 @@ function pickColors(lab,ok,cand,N){if(cand.length<=N)return cand.slice();const C
  if(arr.length>N){const out=mapPixels(lab,ok,arr,false,0),cnt=new Array(arr.length).fill(0);for(const v of out)if(v>=0)cnt[v]++;arr=arr.map((c,i)=>[c,cnt[i]]).sort((a,b)=>b[1]-a[1]).slice(0,N).map(x=>x[0])}
  return arr}
 // 平滑色塊：孤立的單顆豆改成周圍最多的顏色
-function smoothOut(out,ok,passes,keep=-1){const{W,H}=S;for(let p=0;p<passes;p++){const src=Int16Array.from(out);
- for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x;if(!ok[i]||src[i]===keep)continue;const m=new Map();let same=0;
+function smoothOut(out,ok,passes,keep=-1,prot=null){const{W,H}=S;for(let p=0;p<passes;p++){const src=Int16Array.from(out);
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x;if(!ok[i]||src[i]===keep||(prot&&prot[i]))continue;const m=new Map();let same=0;
   for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;const xx=x+dx,yy=y+dy;if(xx<0||yy<0||xx>=W||yy>=H)continue;const j=yy*W+xx;if(!ok[j])continue;const v=src[j];if(v===src[i])same++;m.set(v,(m.get(v)||0)+1)}
   if(same<=1&&m.size){let bv=src[i],bc=0;for(const[v,c]of m)if(c>bc){bc=c;bv=v}if(bc>=3)out[i]=bv}}}}
 /* ---------- 圖片轉拼豆：模板形狀與尺寸（與「模板」分頁相同選項；預覽時不改動畫布，套用時才改） ---------- */
@@ -1637,12 +1719,14 @@ function runIpCore(reAna){if(!IP.img)return;const{lab,ok}=prep();
   if(reAna==='first'){$('#ipK').value=a.sug;$('#ipKv').textContent=a.sug}}
  const s=selSet(),cand=srcColors(curSrc()).filter(c=>s.has(c.key));
  if(!cand.length){IP.res=null;$('#ipApply').disabled=true;$('#ipStat').textContent=t('ipNeed');$('#ipGen').innerHTML='';return}
- const dither=$('#ipDither').checked,str=+$('#ipDs').value/100,N=$('#ipNoLimit').checked?cand.length:Math.min(+$('#ipK').value,cand.length);
+ const prot=$('#ipClear').checked?IP.prot:null,dither=!prot&&$('#ipDither').checked,str=+$('#ipDs').value/100,N=$('#ipNoLimit').checked?cand.length:Math.min(+$('#ipK').value,cand.length);
  const wantLine=$('#ipOutline').checked||($('#ipLines').checked&&IP.det&&(IP.det.line||IP.det.df>0.004));let dark=null;if(wantLine){let dl=1e9;for(const c of cand){const l=labHex(c.hex)[0];if(l<dl){dl=l;dark=c}}}
- let cols=wantLine&&N>2?pickColors(lab,ok,cand.filter(c=>c!==dark),N-1):pickColors(lab,ok,cand,N);if(dark&&!cols.includes(dark))cols=[...cols,dark];
+ let lab2=lab,ok2=ok;if(prot){// 重點格加權，挑色時腮紅、鼻子等小顏色比較不會被併掉
+  const ix=[];for(let i=0;i<prot.length;i++)if(prot[i]&&ok[i])ix.push(i);lab2=new Float32Array(lab.length+ix.length*24);lab2.set(lab);ok2=new Uint8Array(ok.length+ix.length*8);ok2.set(ok);let q=ok.length;for(const i of ix)for(let r=0;r<8;r++,q++){lab2[q*3]=lab[i*3];lab2[q*3+1]=lab[i*3+1];lab2[q*3+2]=lab[i*3+2];ok2[q]=1}}
+ let cols=wantLine&&N>2?pickColors(lab2,ok2,cand.filter(c=>c!==dark),N-1):pickColors(lab2,ok2,cand,N);if(dark&&!cols.includes(dark))cols=[...cols,dark];
  let out=mapPixels(lab,ok,cols,dither,str);
- const smooth=$('#ipSmooth').checked;if(smooth)smoothOut(out,ok,2,dark?cols.indexOf(dark):-1);
- if($('#ipClean').checked)for(let r=0;r<4;r++){const cnt=new Array(cols.length).fill(0);for(const v of out)if(v>=0)cnt[v]++;const keep=cols.filter((c,i)=>cnt[i]>=3||c===dark);if(keep.length===cols.length||!keep.length)break;cols=keep;out=mapPixels(lab,ok,cols,dither,str);if(smooth)smoothOut(out,ok,2,dark?cols.indexOf(dark):-1)}
+ const smooth=$('#ipSmooth').checked;if(smooth)smoothOut(out,ok,2,dark?cols.indexOf(dark):-1,prot);
+ if($('#ipClean').checked)for(let r=0;r<4;r++){const cnt=new Array(cols.length).fill(0);for(const v of out)if(v>=0)cnt[v]++;const pu=new Set();if(prot)for(let i=0;i<out.length;i++)if(prot[i]&&out[i]>=0)pu.add(out[i]);const keep=cols.filter((c,i)=>cnt[i]>=3||c===dark||pu.has(i));if(keep.length===cols.length||!keep.length)break;cols=keep;out=mapPixels(lab,ok,cols,dither,str);if(smooth)smoothOut(out,ok,2,dark?cols.indexOf(dark):-1,prot)}
  renderMissing(findMissing(lab,ok,out,cols,cand));
  if($('#ipOutline').checked){// 外框：主體外圍一圈用勾選色中最深的顏色
   let oi=cols.indexOf(dark);
@@ -1980,7 +2064,7 @@ function pixelScale(img){const iw=img.naturalWidth,ih=img.naturalHeight;if(iw*ih
   if(good/tot>=0.97)return{k,w,h}}return null}
 function renderPixelHint(){const el=$('#ipPixel');const px=IP.px;if(!px||!IP.img){el.hidden=true;return}el.hidden=false;el.querySelector('span').textContent=t('pxHint',{w:px.w,h:px.h});el.querySelector('button').textContent=t('pxBtn')}
 $('#ipPixel button').onclick=()=>{const px=IP.px;if(!px)return;CR.lock=false;$('#cropLock').checked=false;CR.x=0;CR.y=0;CR.w=imgW();CR.h=imgH();$('#ipFit').value='stretch';$('#ipStyle').value='none';
- for(const id of['ipSmooth','ipOutline','ipDither','ipLines','ipBg','ipClean'])$('#'+id).checked=false;IP.autoLines=false;$('#ipNoLimit').checked=true;$('#ipK').disabled=true;$('#ipDRow').hidden=true;$('#ipBgRow').hidden=true;
+ for(const id of['ipSmooth','ipOutline','ipDither','ipLines','ipBg','ipClean','ipClear'])$('#'+id).checked=false;IP.autoLines=false;IP.autoClear=false;$('#ipNoLimit').checked=true;$('#ipK').disabled=true;$('#ipDRow').hidden=true;$('#ipBgRow').hidden=true;
  drawCrop();setTarget(px.w,px.h,'square')};
 
 /* ---------- 快捷鍵與說明 ---------- */

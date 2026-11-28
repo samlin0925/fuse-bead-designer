@@ -23,6 +23,7 @@ A browser-based tool for designing fuse bead art (often called Perler or Hama be
 2. In the repository, go to **Settings → Pages**.
 3. Under **Build and deployment**, choose **Deploy from a branch**, select your main branch and the `/ (root)` folder, then **Save**.
 4. After a minute the site is live at `https://<your-username>.github.io/<repository-name>/`.
+5. In `index.html`, replace the three `YOUR-USERNAME` placeholders in `<head>` with your GitHub username and upload `og-image.png` too, so links shared on Facebook or LINE show a title and preview image.
 
 Any other static host (Netlify, Cloudflare Pages, a plain web server) works the same way: upload `index.html`.
 
@@ -92,8 +93,9 @@ The conversion has three steps:
 - **Board shape & size**: the same options as the Board tab, changeable live while converting (shape, preset boards, custom width / height, or "Match image ratio"). The preview updates instantly and shows the real size (with 5 mm beads) and how many 29×29 boards you need. The canvas isn't touched until you click **Apply to canvas**, and the board change and conversion form a single undo step.
 - **Automatic image-type detection**: cartoons and line art turn on **Keep black outlines** and switch to block sampling (the main color of each peg), so outlines don't blend into muddy browns and greys. Flat illustrations also use block sampling; photos keep averaged sampling.
 - Background removal and line detection work at several times the board resolution, while thin outlines still exist, so the background can't leak into enclosed areas such as eye whites or a pale mouth.
-- For cartoons on small boards (under 40 pegs) a hint suggests a bigger board, with a one-click button.
+- With Small-board clarity turned off, cartoons on small boards (under 40 pegs) show a hint suggesting a bigger board, with a one-click button.
 - Fit mode, contrast, saturation, and removal of the background touching the edges (handles uneven backgrounds such as gradient skies).
+- **Small-board clarity**: turns on automatically for cartoons and illustrations on boards up to 40 beads wide, and can be toggled by hand. Lines are thinned to one bead wide, redundant inner lines between two clearly different colors are dropped, and small high-contrast features (eyes, cheeks, noses) are guaranteed at least one bead and protected from smoothing and cleanup. A character stays recognizable even at 16×16 or 22×22: fewer beads, and easy enough for kids.
 - **Style (make it cute)**: Original, Cute cartoon, Soft pastel or Bright pop. Uses classic image processing only — **no AI**, no paid service, nothing uploaded:
   - Kuwahara edge-preserving smoothing turns noisy photo textures into clean color blocks while keeping outlines;
   - block sampling keeps small details such as eyes as solid shapes;
